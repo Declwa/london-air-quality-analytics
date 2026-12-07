@@ -30,7 +30,11 @@ def daily_exceedances(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     daily = daily[daily["valid_hours"] >= MIN_DAILY_HOURS].copy()
-    daily["guideline"] = daily["pollutant"].map(WHO_GUIDELINES)
+
+    daily["guideline"] = (
+        daily["pollutant"].map(WHO_GUIDELINES).astype(float)
+    )
+
     daily["exceeded"] = daily["daily_mean"] > daily["guideline"]
 
     daily["excess"] = (
