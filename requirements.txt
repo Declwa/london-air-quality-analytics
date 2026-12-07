@@ -1,0 +1,7 @@
+pandas
+numpy
+requests
+streamlit>=1.37
+plotly>=5.24
+folium
+streamlit-folium
